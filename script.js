@@ -1135,6 +1135,19 @@ status        <strong>RE-SCORABLE WITHOUT RE-RUNNING INFERENCE</strong></code>`,
       }
     });
   }
+  function revealLinkedSection() {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const section = document.getElementById(id);
+    if (!section) return;
+    let parent = section.parentElement?.closest("details:not([open])");
+    while (parent) {
+      parent.open = true;
+      parent = parent.parentElement?.closest("details:not([open])");
+    }
+  }
+  window.addEventListener("hashchange", revealLinkedSection);
+  revealLinkedSection();
   document.documentElement.classList.add("js-ready");
   restoreProjectFromUrl();
 })();

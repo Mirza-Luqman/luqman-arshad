@@ -2,7 +2,7 @@
 
 Public portfolio: **https://mirza-luqman.github.io/luqman-arshad/**
 
-Static HTML, CSS and JavaScript with 12 project case studies, interactive previews, a searchable project library, and a scoped summary of private C-to-Rust formal-verification research.
+Static HTML, CSS and JavaScript portfolio with three featured case studies, full-size result figures, and a searchable library of 12 projects. Reproducible results distinguish synthetic evaluation, simulation, and app snapshots. Interactive demos and longer research notes are available in expandable sections.
 
 ## Preview
 
