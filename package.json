@@ -1,0 +1,7 @@
+{
+  "name": "luqman-arshad-portfolio",
+  "private": true,
+  "version": "5.0.0",
+  "scripts": { "test": "node --test tests/*.test.cjs", "check": "node --check script.js && python3 scripts/check_site.py", "build": "python3 scripts/build_site.py" },
+  "devDependencies": { "jsdom": "^26.1.0" }
+}

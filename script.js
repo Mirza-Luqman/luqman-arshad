@@ -1,11 +1,13 @@
 /* ==========================================================================
-   Luqman Arshad — Portfolio v4 Interactive Layer
+   Luqman Arshad — Portfolio v5 Interactive Layer
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reducedMotion = motionPreference.matches;
+  motionPreference.addEventListener("change", (event) => { reducedMotion = event.matches; });
 
   /* ---------- 1. Theme Toggle ---------- */
   const themeToggle = document.getElementById("theme-toggle");
@@ -16,9 +18,10 @@
     if (themeLabel) {
       themeLabel.textContent = theme === "dark" ? "Light" : "Dark";
     }
+    if (themeToggle) themeToggle.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "dark" ? "#080d13" : "#0b1117");
+      metaTheme.setAttribute("content", theme === "dark" ? "#080d13" : "#ffffff");
     }
   }
 
@@ -37,43 +40,30 @@
     });
   }
 
-  /* ---------- 2. Scroll Progress & Active Section Spy ---------- */
+  /* ---------- Scroll progress and deterministic section navigation ---------- */
   const progressEl = document.getElementById("scroll-progress");
   const navLinks = Array.from(document.querySelectorAll(".site-nav a[data-nav]"));
-  const spySections = navLinks
-    .map((link) => document.getElementById(link.dataset.nav))
-    .filter(Boolean);
-
+  const spySections = navLinks.map((link) => document.getElementById(link.dataset.nav)).filter(Boolean);
+  let scrollFrame = null;
   function updateScrollProgress() {
-    if (window.scrollY < 220) {
-      navLinks.forEach((link) => link.classList.remove("is-active"));
-    }
-    if (!progressEl) return;
+    scrollFrame = null;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-    progressEl.style.width = `${(ratio * 100).toFixed(2)}%`;
+    if (progressEl) progressEl.style.width = `${(ratio * 100).toFixed(2)}%`;
+    const active = spySections.filter((section) => section.getBoundingClientRect().top <= 180).pop();
+    navLinks.forEach((link) => {
+      const selected = active && active.id === link.dataset.nav;
+      link.classList.toggle("is-active", Boolean(selected));
+      if (selected) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
   }
-
-  window.addEventListener("scroll", updateScrollProgress, { passive: true });
-  window.addEventListener("resize", updateScrollProgress, { passive: true });
+  function scheduleScrollUpdate() {
+    if (scrollFrame === null) scrollFrame = requestAnimationFrame(updateScrollProgress);
+  }
+  window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+  window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
   updateScrollProgress();
-
-  if ("IntersectionObserver" in window && spySections.length > 0) {
-    const navObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const activeId = entry.target.id;
-            navLinks.forEach((link) => {
-              link.classList.toggle("is-active", link.dataset.nav === activeId);
-            });
-          }
-        });
-      },
-      { rootMargin: "-25% 0px -60% 0px", threshold: 0 },
-    );
-    spySections.forEach((section) => navObserver.observe(section));
-  }
 
   /* ---------- 3. Mobile Navigation Drawer ---------- */
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
@@ -83,6 +73,7 @@
     if (!mobileMenuBtn || !mobileDrawer) return;
     mobileMenuBtn.setAttribute("aria-expanded", String(open));
     mobileDrawer.hidden = !open;
+    mobileMenuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
   }
 
   if (mobileMenuBtn && mobileDrawer) {
@@ -94,6 +85,16 @@
       link.addEventListener("click", () => setDrawerOpen(false));
     });
   }
+
+  document.addEventListener("click", (event) => {
+    if (mobileDrawer && !mobileDrawer.hidden && !event.target.closest(".site-header")) setDrawerOpen(false);
+  });
+  window.matchMedia("(min-width: 1081px)").addEventListener("change", (event) => {
+    if (event.matches) setDrawerOpen(false);
+  });
+  document.querySelector(".site-header")?.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setDrawerOpen(false);
+  });
 
   /* ---------- 4. Scroll Reveal ---------- */
   const revealItems = document.querySelectorAll(".reveal");
@@ -329,8 +330,8 @@ status        <strong>RE-SCORABLE WITHOUT RE-RUNNING INFERENCE</strong></code>`,
   const landmarkEventEl = document.getElementById("landmark-event");
   const landmarkButtons = document.querySelectorAll("[data-landmark-mode]");
 
-  if (canvas) {
-    const context = canvas.getContext("2d");
+  const context = canvas?.getContext("2d");
+  if (canvas && context) {
     let scanOffset = 0;
     let activeModality = "all";
 
@@ -481,15 +482,37 @@ status        <strong>RE-SCORABLE WITHOUT RE-RUNNING INFERENCE</strong></code>`,
       context.stroke();
     }
 
-    function animateLandmarks() {
-      scanOffset += 0.0028;
+    let canvasFrame = null;
+    let canvasVisible = false;
+    let lastFrameTime = 0;
+    function animateLandmarks(time) {
+      canvasFrame = null;
+      if (!canvasVisible || document.hidden || reducedMotion) return;
+      scanOffset += Math.min((time - lastFrameTime) || 16, 50) * 0.00017;
+      lastFrameTime = time;
       drawLandmarks();
-      if (!reducedMotion) {
-        window.requestAnimationFrame(animateLandmarks);
+      canvasFrame = requestAnimationFrame(animateLandmarks);
+    }
+    function syncCanvasAnimation() {
+      if (canvasFrame !== null) cancelAnimationFrame(canvasFrame);
+      canvasFrame = null;
+      drawLandmarks();
+      if (canvasVisible && !document.hidden && !reducedMotion) {
+        lastFrameTime = 0;
+        canvasFrame = requestAnimationFrame(animateLandmarks);
       }
     }
-
-    animateLandmarks();
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        canvasVisible = entries.some((entry) => entry.isIntersecting);
+        syncCanvasAnimation();
+      }).observe(canvas);
+    } else {
+      // Keep a static, interactive diagram when visibility observation is unavailable.
+      drawLandmarks();
+    }
+    document.addEventListener("visibilitychange", syncCanvasAnimation);
+    motionPreference.addEventListener("change", syncCanvasAnimation);
     window.addEventListener("resize", drawLandmarks, { passive: true });
   }
 
@@ -529,12 +552,15 @@ status        <strong>RE-SCORABLE WITHOUT RE-RUNNING INFERENCE</strong></code>`,
       const categories = (row.dataset.category || "").split(" ");
       const searchText = `${row.dataset.search || ""} ${row.textContent || ""}`.toLowerCase();
       const matchesCat = activeFilter === "all" || categories.includes(activeFilter);
-      const matchesQuery = !query || searchText.includes(query);
+      const matchesQuery = query.split(/\s+/).every((word) => searchText.includes(word));
       const visible = matchesCat && matchesQuery;
       row.hidden = !visible;
       if (visible) visibleCount += 1;
     });
 
+    const reset = document.getElementById("clear-search");
+    if (reset) reset.hidden = !query && activeFilter === "all";
+    scheduleScrollUpdate();
     if (projectCount) {
       projectCount.textContent = `${visibleCount} ${visibleCount === 1 ? "project" : "projects"}`;
     }
@@ -555,6 +581,44 @@ status        <strong>RE-SCORABLE WITHOUT RE-RUNNING INFERENCE</strong></code>`,
     searchInput.addEventListener("input", applyLibraryFilter);
   }
 
+  function resetLibrary() {
+    activeFilter = "all";
+    if (searchInput) searchInput.value = "";
+    filterButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === "all")));
+    applyLibraryFilter();
+    searchInput?.focus();
+  }
+  document.querySelectorAll("#clear-search, .reset-library").forEach((button) => button.addEventListener("click", resetLibrary));
+  applyLibraryFilter();
+
+  // Both tab groups support a single tab stop, arrow keys, Home and End.
+  document.querySelectorAll('[role="tablist"]').forEach((list) => {
+    const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+    function syncTabs(active) {
+      tabs.forEach((tab) => { tab.tabIndex = tab === active ? 0 : -1; });
+      if (active.dataset.cfModel) {
+        document.getElementById("cf-model-detail")?.setAttribute("aria-labelledby", active.id);
+      }
+    }
+    tabs.forEach((tab, index) => {
+      if (!tab.id) tab.id = `model-tab-${index}`;
+      if (tab.dataset.cfModel) tab.setAttribute("aria-controls", "cf-model-detail");
+      tab.addEventListener("click", () => syncTabs(tab));
+      tab.addEventListener("keydown", (event) => {
+        let next = index;
+        if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        tabs[next].click();
+        tabs[next].focus();
+      });
+    });
+    syncTabs(tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0]);
+  });
+
   /* ---------- 12. Technical Dossier Modal (All 12 Projects) ---------- */
   const DOSSIERS = {
     chronofret: {
@@ -568,10 +632,10 @@ status        <strong>RE-SCORABLE WITHOUT RE-RUNNING INFERENCE</strong></code>`,
         "Processes raw audio buffers and video frames strictly in browser memory; only numeric session summaries persist in IndexedDB.",
         "Four statistical models: Bayesian-shrinkage hourly chronotype, technique decay forecasting, fatigue/error correlation, and weekly cents-drift regression.",
         "Includes an accelerated deterministic demo dataset so reviewers can inspect all analytics without hardware permissions.",
-        "Verified with 17 Vitest suites covering pitch math, hourly shrinkage, decay bounds, tuning regression, and calendar export."
+        "Verified with 17 Vitest tests covering pitch math, hourly shrinkage, decay bounds, tuning regression, and calendar export."
       ],
       stats: [
-        { k: "Test Suite", v: "17 passing Vitest suites" },
+        { k: "Test Suite", v: "17 recorded Vitest tests" },
         { k: "Stack", v: "TypeScript, React, Vite, MediaPipe, Dexie" },
         { k: "Privacy", v: "Zero server, zero uploads, local-first" },
         { k: "Deployment", v: "GitHub Pages SPA (HTTPS)" }
@@ -863,11 +927,23 @@ status        <strong>RE-SCORABLE WITHOUT RE-RUNNING INFERENCE</strong></code>`,
   const copyCmdBtn = document.getElementById("copy-cmd-btn");
 
   let lastFocusedTrigger = null;
+  let activeProject = null;
+  let previousHash = "";
+  const backgroundNodes = Array.from(document.body.children).filter((node) => node !== modal && node.id !== "action-status" && node.tagName !== "SCRIPT");
+  const priorInert = new Map();
+  const announce = (message) => { document.getElementById("action-status").textContent = message; };
+  function projectHash(id) { return `#project/${encodeURIComponent(id)}`; }
 
-  function openDossier(projectId, triggerEl) {
+
+  function openDossier(projectId, triggerEl, updateUrl = true) {
     const data = DOSSIERS[projectId];
     if (!data || !modal) return;
-    lastFocusedTrigger = triggerEl || document.activeElement;
+    if (modal.hidden) {
+      lastFocusedTrigger = triggerEl || document.activeElement;
+      previousHash = location.hash.startsWith("#project/") ? "#library" : location.hash;
+    }
+    activeProject = projectId;
+    if (updateUrl && location.hash !== projectHash(projectId)) history.pushState(null, "", projectHash(projectId));
 
     modalCategory.textContent = data.category;
     modalStatus.textContent = data.status;
@@ -919,7 +995,7 @@ status        <strong>RE-SCORABLE WITHOUT RE-RUNNING INFERENCE</strong></code>`,
       liveLink.href = data.liveUrl;
       liveLink.target = "_blank";
       liveLink.rel = "noreferrer";
-      liveLink.textContent = "Open Live Deployment \u2197";
+      liveLink.textContent = "Open live deployment";
       modalActions.appendChild(liveLink);
     }
     if (data.repoUrl) {
@@ -928,7 +1004,7 @@ status        <strong>RE-SCORABLE WITHOUT RE-RUNNING INFERENCE</strong></code>`,
       repoLink.href = data.repoUrl;
       repoLink.target = "_blank";
       repoLink.rel = "noreferrer";
-      repoLink.textContent = "Inspect on GitHub \u2197";
+      repoLink.textContent = "Inspect on GitHub";
       modalActions.appendChild(repoLink);
     }
     if (!data.liveUrl && !data.repoUrl) {
@@ -939,13 +1015,23 @@ status        <strong>RE-SCORABLE WITHOUT RE-RUNNING INFERENCE</strong></code>`,
     }
 
     modal.hidden = false;
+    modal.querySelector(".dossier-body").scrollTop = 0;
+    document.getElementById("share-project").textContent = "Copy project link";
+    backgroundNodes.forEach((node) => {
+      if (!priorInert.has(node)) priorInert.set(node, node.inert);
+      node.inert = true;
+    });
     document.body.classList.add("modal-open");
     if (modalClose) modalClose.focus();
   }
 
-  function closeDossier() {
+  function closeDossier(updateUrl = true) {
     if (!modal || modal.hidden) return;
     modal.hidden = true;
+    if (updateUrl && location.hash.startsWith("#project/")) history.replaceState(null, "", location.pathname + location.search + previousHash);
+    priorInert.forEach((value, node) => { node.inert = value; });
+    priorInert.clear();
+    activeProject = null;
     document.body.classList.remove("modal-open");
     if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
       lastFocusedTrigger.focus();
@@ -959,7 +1045,7 @@ status        <strong>RE-SCORABLE WITHOUT RE-RUNNING INFERENCE</strong></code>`,
   });
 
   if (modalClose) {
-    modalClose.addEventListener("click", closeDossier);
+    modalClose.addEventListener("click", () => closeDossier());
   }
   if (modal) {
     modal.addEventListener("click", (event) => {
@@ -970,7 +1056,42 @@ status        <strong>RE-SCORABLE WITHOUT RE-RUNNING INFERENCE</strong></code>`,
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       closeDossier();
-      setDrawerOpen(false);
+      if (mobileDrawer && !mobileDrawer.hidden) {
+        setDrawerOpen(false);
+        mobileMenuBtn.focus();
+      }
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (!modal || modal.hidden || event.key !== "Tab") return;
+    const focusable = Array.from(modal.querySelectorAll('button:not([disabled]), a[href], [tabindex="0"]')).filter((el) => !el.closest("[hidden]"));
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+      event.preventDefault(); last?.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+      event.preventDefault(); first?.focus();
+    }
+  });
+  function restoreProjectFromUrl() {
+    if (location.hash.startsWith("#project/")) {
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(9)); } catch { return; }
+      if (Object.hasOwn(DOSSIERS, id)) openDossier(id, null, false);
+      else closeDossier(false);
+    } else closeDossier(false);
+  }
+  window.addEventListener("hashchange", restoreProjectFromUrl);
+  window.addEventListener("popstate", restoreProjectFromUrl);
+  document.getElementById("share-project")?.addEventListener("click", async () => {
+    if (!activeProject) return;
+    try {
+      await navigator.clipboard.writeText(new URL(projectHash(activeProject), location.href).href);
+      announce("Project link copied.");
+      document.getElementById("share-project").textContent = "Link copied";
+    } catch {
+      announce("Copy the project link from your browser address bar.");
+      document.getElementById("share-project").textContent = "Copy link from address bar";
     }
   });
 
@@ -981,11 +1102,17 @@ status        <strong>RE-SCORABLE WITHOUT RE-RUNNING INFERENCE</strong></code>`,
       try {
         await navigator.clipboard.writeText(text);
         copyCmdBtn.textContent = "Copied!";
+        announce("Commands copied.");
         setTimeout(() => {
           copyCmdBtn.textContent = "Copy";
         }, 1800);
       } catch (err) {
-        copyCmdBtn.textContent = "Select & copy";
+        const range = document.createRange();
+        range.selectNodeContents(modalCli);
+        const selection = window.getSelection();
+        selection.removeAllRanges(); selection.addRange(range);
+        copyCmdBtn.textContent = "Press Ctrl/Cmd + C";
+        announce("Clipboard unavailable. Commands selected; press Control or Command C to copy.");
       }
     });
   }
@@ -997,13 +1124,17 @@ status        <strong>RE-SCORABLE WITHOUT RE-RUNNING INFERENCE</strong></code>`,
       const email = copyEmailBtn.dataset.email || "arshadluqman474@gmail.com";
       try {
         await navigator.clipboard.writeText(email);
-        copyEmailBtn.textContent = "Copied: " + email;
+        copyEmailBtn.textContent = "Email copied";
+        announce("Email address copied.");
         setTimeout(() => {
           copyEmailBtn.textContent = "Copy email address";
         }, 2400);
       } catch (err) {
-        window.location.href = "mailto:" + email;
+        copyEmailBtn.textContent = email;
+        announce("Clipboard unavailable. Copy the email address shown on the button or use the Email link.");
       }
     });
   }
+  document.documentElement.classList.add("js-ready");
+  restoreProjectFromUrl();
 })();

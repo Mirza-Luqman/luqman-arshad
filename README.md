@@ -1,30 +1,40 @@
-# Luqman Arshad - AI/ML & Verification Systems Portfolio
+# Luqman Arshad — Engineering Portfolio
 
-A recruiter- and researcher-facing engineering portfolio presenting 12 systems across formal verification, multimodal sensing, computer vision, ML observability, LLM evaluation, accessibility testing, offline security tooling, and embedded robotics control.
+Public portfolio: **https://mirza-luqman.github.io/luqman-arshad/**
 
-## Highlights
+Static HTML, CSS and JavaScript with 12 project case studies, interactive previews, a searchable project library, and a scoped summary of private C-to-Rust formal-verification research.
 
-- **9 flagship visual & interactive exhibits**, including deployed live links (`ChronoFret`, `AccessDelta`, `Model Observatory`), interactive live sandboxes (`ShareVeil` offline redactor, `ProofOrCounter` 3-mode verification trace, `Multimodal Perception` interactive landmark canvas, `Reasoning Eval Lab` pipeline trace), and generated scientific/simulation artifacts (`Uncertainty-Aware QA`, `Robotics Control Lab`).
-- **Dual formal-verification research showcase** switching between the **C-to-Rust Equivalence Verifier (v1.2)** (LLVM IR + `cvc5`, compositional summary reuse, symbolic heap/pointer semantics, 318 passing tests, 0 false proofs) and the **SAIR Stage 2 Magma Solver**.
-- **Searchable, filterable 12-project library** with an interactive **Technical Dossier Modal** covering problem motivation, architecture flows, verified evidence, CLI commands, and explicit interpretation boundaries for every system.
-- **Architectural light & dark themes**, responsive mobile navigation drawer, scroll progress indicator, and zero runtime frameworks for fast static GitHub Pages delivery.
+## Preview
 
-## Local preview
-
-```bash
+```sh
 python3 -m http.server 4173
 ```
 
-Open `http://localhost:4173`.
+Open `http://localhost:4173`. No runtime framework or build dependency is required to serve the site.
 
-## Deployment
+## Checks and deployment
 
-Pushes to `main` deploy automatically to GitHub Pages through `.github/workflows/deploy.yml`.
+```sh
+pnpm install --frozen-lockfile
+pnpm check
+pnpm test
+pnpm build
+```
 
-## Evidence policy
+Node 24 and Python 3 are used in CI. Tests exercise all project dialogs, focus management, deep links, filters, keyboard tabs, mobile navigation, theme persistence failure, demo controls and clipboard fallbacks. The Python check validates local assets, anchors, ARIA references and metadata. `scripts/build_site.py` stages only public files in `_site/`.
 
-The site links to public source repositories under `github.com/Mirza-Luqman`, identifies simulated results as simulation, marks exploratory research figures as pilot evidence, labels private formal-verification work clearly without leaking proprietary code or competition protocols, and scopes team research by role (`PipGuard`: Chao Qin as project leader; Luqman Arshad as technical presenter).
+Pushes to `main` run checks before GitHub Pages publication. Pull requests run the same checks without publishing.
 
-## Public site
+## Accessibility and resilience
 
-The deployed portfolio is available at <https://mirza-luqman.github.io/luqman-arshad/>.
+- Light/dark theme with system-preference default and graceful storage failure.
+- Keyboard-operable research/model tabs and dialogs with focus containment and restoration.
+- Project permalinks, for example `#project/c2rust-verifier`.
+- Multiword project search, category filters and a one-click reset.
+- Static content remains visible if JavaScript fails; the mobile navigation has a script-free fallback.
+- Canvas animation pauses outside the viewport, in background tabs and for reduced motion.
+- Clipboard failures give an honest manual fallback; they never launch a mail client unexpectedly.
+
+## Evidence
+
+Project results are recorded snapshots, not live CI counters. The private verifier retains only the research details already published in the portfolio; bounded proofs are not whole-program guarantees. Simulations, illustrative traces, pilots and team-reported research retain their interpretation boundaries. Private competition material remains private. Reviewers should follow repository links for current results.

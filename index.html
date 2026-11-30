@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0b1117">
+    <meta name="theme-color" content="#ffffff">
     <meta
       name="description"
       content="Luqman Arshad is an AI/ML engineering student at Harbin Engineering University building verifiable systems across formal verification, multimodal sensing, computer vision, ML observability, and developer tooling."
@@ -21,21 +21,20 @@
     >
     <title>Luqman Arshad | AI/ML &amp; Verification Systems Engineer</title>
     <link rel="canonical" href="https://mirza-luqman.github.io/luqman-arshad/">
-    <link rel="icon" href="assets/luqman-arshad-portrait.jpg" type="image/jpeg">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image:alt" content="Luqman Arshad, AI and verification systems engineer">
+    <meta name="color-scheme" content="light dark">
     <link rel="preload" href="assets/luqman-arshad-portrait.jpg" as="image">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    >
     <link rel="stylesheet" href="styles.css">
     <script>
-      document.documentElement.classList.add("js");
+
       try {
         var savedTheme = localStorage.getItem("la-theme");
         if (savedTheme === "dark" || savedTheme === "light") {
           document.documentElement.setAttribute("data-theme", savedTheme);
+        } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
         }
       } catch (e) {}
     </script>
@@ -104,7 +103,6 @@
 
           <a class="nav-resume" href="assets/luqman-arshad-resume.pdf" target="_blank" rel="noreferrer">
             Resume
-            <span aria-hidden="true">&#8599;</span>
           </a>
 
           <button
@@ -123,15 +121,15 @@
 
       <div class="mobile-drawer" id="mobile-drawer" hidden>
         <nav aria-label="Mobile navigation">
-          <a href="#work">01 · Flagship Systems</a>
-          <a href="#research">02 · Formal Research</a>
-          <a href="#communication">03 · PipGuard Concept</a>
-          <a href="#library">04 · Full Project Library (12)</a>
-          <a href="#practice">05 · Engineering Practice</a>
-          <a href="#experience">06 · Experience &amp; Milestones</a>
-          <a href="#skills">07 · Technical Foundation</a>
-          <a href="#contact">08 · Contact</a>
-          <a class="drawer-resume" href="assets/luqman-arshad-resume.pdf" target="_blank" rel="noreferrer">Download Resume (PDF) &#8599;</a>
+          <a href="#work">Flagship Systems</a>
+          <a href="#research">Formal Research</a>
+          <a href="#communication">PipGuard Concept</a>
+          <a href="#library">Full Project Library (12)</a>
+          <a href="#practice">Engineering Practice</a>
+          <a href="#experience">Experience &amp; Milestones</a>
+          <a href="#skills">Technical Foundation</a>
+          <a href="#contact">Contact</a>
+          <a class="drawer-resume" href="assets/luqman-arshad-resume.pdf" target="_blank" rel="noreferrer">Download Resume (PDF)</a>
         </nav>
       </div>
     </header>
@@ -145,22 +143,16 @@
             <div class="availability-row">
               <p class="availability">
                 <span class="pulse-dot" aria-hidden="true"></span>
-                Open to 2026–2027 AI / ML &amp; Verification Internships
+                Available for 2027 internships
               </p>
-              <span class="version-pill">PORTFOLIO v4.0</span>
             </div>
 
             <p class="overline">AI / ML &amp; FORMAL VERIFICATION STUDENT</p>
             <h1 id="hero-title">Luqman Arshad</h1>
             <p class="hero-position">
-              Engineering AI, multimodal, and verification systems that hold up under inspection.
+              AI systems. Clear evidence.<br><span class="hero-emphasis">Built to be trusted.</span>
             </p>
-            <p class="hero-summary">
-              Third-year BSc Artificial Intelligence student at Harbin Engineering University.
-              I build reproducible software across formal equivalence verification (LLVM IR, cvc5, Lean 4, Z3),
-              live multimodal sensing, calibrated ML evaluation, and offline developer security tools—always
-              paired with explicit tests, deployed artifacts, and honest claim boundaries.
-            </p>
+            <p class="hero-summary">I’m an Artificial Intelligence student at Harbin Engineering University, graduating in July 2027. I build software that connects machine learning, real-world sensing, and formal verification.</p>
 
             <ul class="hero-domains" aria-label="Core engineering focus areas">
               <li>Formal Verification &amp; SMT</li>
@@ -171,11 +163,10 @@
 
             <div class="hero-actions">
               <a class="button button-primary" href="#work">
-                Explore 9 exhibits
-                <span aria-hidden="true">&darr;</span>
+                Explore my work
               </a>
               <a class="button button-secondary" href="#research">
-                Formal research
+                Latest research
               </a>
               <a class="button button-ghost" href="mailto:arshadluqman474@gmail.com">
                 Email me
@@ -197,7 +188,7 @@
               </div>
               <div>
                 <span>GITHUB</span>
-                <a href="https://github.com/Mirza-Luqman" target="_blank" rel="noreferrer">@Mirza-Luqman &#8599;</a>
+                <a href="https://github.com/Mirza-Luqman" target="_blank" rel="noreferrer">@Mirza-Luqman</a>
               </div>
             </div>
           </div>
@@ -212,7 +203,7 @@
                 class="hero-portrait"
                 src="assets/luqman-arshad-portrait.jpg"
                 alt="Luqman Arshad in professional attire"
-                width="2076"
+                fetchpriority="high" decoding="async" width="2076"
                 height="2647"
               >
               <div class="portrait-badge badge-top" aria-label="SAIR Stage 1 ranking">
@@ -224,8 +215,8 @@
               </div>
               <div class="portrait-badge badge-bottom" aria-label="Verification test coverage">
                 <div>
-                  <strong>502 Verified Tests</strong>
-                  <small>184 public CI · 318 C2Rust v1.2</small>
+                  <strong>Public code. Reproducible results.</strong>
+                  <small>12 projects · 3 live applications</small>
                 </div>
               </div>
             </div>
@@ -236,26 +227,22 @@
       <!-- ==================== SIGNAL BAND ==================== -->
       <section class="signal-band" aria-label="Verified portfolio metrics">
         <div class="shell signal-grid">
-          <div class="signal-item">
-            <span class="signal-tag">PORTFOLIO SCOPE</span>
-            <strong>12</strong>
-            <p>Engineered systems — 10 public repositories (3 live web deployments) plus 2 private formal-methods research tracks.</p>
-          </div>
-          <div class="signal-item">
-            <span class="signal-tag">AUTOMATED EVIDENCE</span>
-            <strong>502</strong>
-            <p>Passing automated tests verified across repositories: 184 in public CI workflows and 318 in the C-to-Rust Verifier v1.2 suite.</p>
-          </div>
-          <div class="signal-item">
-            <span class="signal-tag">SAIR BENCHMARK</span>
-            <strong>1st / ~80th</strong>
-            <p>University-wide and overall Stage 1 rank in the SAIR Mathematics Distillation Challenge (58.0% accuracy, 43.4% F1, 99.6% parse).</p>
-          </div>
-          <div class="signal-item">
-            <span class="signal-tag">COMPOSITIONAL SMT</span>
-            <strong>231&times;</strong>
-            <p>Peak solver speedup at depth k=6 via formal FunctionSummary reuse in cvc5 with 0 false proofs across all three benchmark sets.</p>
-          </div>
+          <a class="signal-item" href="#library">
+            <span class="signal-tag">EXPLORE THE WORK</span><strong>12 projects</strong>
+            <p>From live multimodal applications to formal verification and developer tools.</p>
+          </a>
+          <a class="signal-item" href="#research">
+            <span class="signal-tag">FORMAL METHODS</span><strong>Scoped proofs</strong>
+            <p>Explore my C-to-Rust equivalence and theorem-proving research. Research source remains private.</p>
+          </a>
+          <a class="signal-item" href="#experience">
+            <span class="signal-tag">SAIR STAGE 1</span><strong>1st at HEU</strong>
+            <p>Approximately 80th overall in the Mathematics Distillation Challenge.</p>
+          </a>
+          <a class="signal-item" href="#contact">
+            <span class="signal-tag">LET’S COLLABORATE</span><strong>AI + systems</strong>
+            <p>Seeking paid AI/ML, computer vision, and research engineering internships.</p>
+          </a>
         </div>
       </section>
 
@@ -264,8 +251,8 @@
         <div class="shell">
           <header class="section-head reveal">
             <div>
-              <p class="section-index">01 / FLAGSHIP SYSTEMS</p>
-              <h2 id="work-title">Systems, not screenshots.</h2>
+              <p class="section-index">FLAGSHIP SYSTEMS</p>
+              <h2 id="work-title">Explore the systems I build.</h2>
             </div>
             <p>
               Nine exhibits spanning deployed web applications, interactive developer tools,
@@ -285,7 +272,7 @@
                     alt="ChronoFret longitudinal guitar performance dashboard"
                     width="1440"
                     height="900"
-                    loading="eager"
+                    loading="lazy"
                   >
                   <figcaption>Deployed public SPA · Deterministic demo dataset + live sensor pipeline</figcaption>
                 </figure>
@@ -296,7 +283,7 @@
                     <button type="button" role="tab" aria-selected="false" data-cf-model="fatigue">Fatigue Coupling</button>
                     <button type="button" role="tab" aria-selected="false" data-cf-model="drift">Instrument Drift</button>
                   </div>
-                  <div class="mini-telemetry-body" id="cf-model-detail" aria-live="polite">
+                  <div class="mini-telemetry-body" id="cf-model-detail" role="tabpanel" tabindex="0" aria-live="polite">
                     <strong>Bayesian-shrinkage hourly windows</strong>
                     <span>Identifies peak combined pitch + timing hours (e.g., 21:00–23:00 in demo dataset) while protecting against sparse hourly samples.</span>
                   </div>
@@ -306,7 +293,7 @@
               <div class="feature-copy">
                 <div class="feature-topline">
                   <span class="category-chip chip-teal">MULTIMODAL AI PRODUCT</span>
-                  <span class="card-num">01 / LIVE</span>
+
                 </div>
                 <h3>ChronoFret</h3>
                 <p>
@@ -327,7 +314,7 @@
                   <div><dt>Verification</dt><dd>17 Vitest suites + live deployment</dd></div>
                 </dl>
                 <div class="project-actions">
-                  <a class="project-link primary-action" href="https://mirza-luqman.github.io/chronofret/" target="_blank" rel="noreferrer">Open live app &#8599;</a>
+                  <a class="project-link primary-action" href="https://mirza-luqman.github.io/chronofret/" target="_blank" rel="noreferrer">Open live app</a>
                   <button type="button" class="project-link detail-trigger" data-project-detail="chronofret">Technical details</button>
                   <a class="project-link muted-link" href="https://github.com/Mirza-Luqman/chronofret" target="_blank" rel="noreferrer">Repository</a>
                 </div>
@@ -349,7 +336,7 @@
               <div class="feature-copy">
                 <div class="feature-topline">
                   <span class="category-chip chip-blue">DEVELOPER TOOLS &amp; CI</span>
-                  <span class="card-num">02 / LIVE · NEW</span>
+
                 </div>
                 <h3>AccessDelta</h3>
                 <p>
@@ -369,7 +356,7 @@
                   <div><dt>CI Contract</dt><dd>Exit 0 pass / 1 regress / 2 err</dd></div>
                 </dl>
                 <div class="project-actions">
-                  <a class="project-link primary-action" href="https://mirza-luqman.github.io/accessdelta/" target="_blank" rel="noreferrer">Open live report &#8599;</a>
+                  <a class="project-link primary-action" href="https://mirza-luqman.github.io/accessdelta/" target="_blank" rel="noreferrer">Open live report</a>
                   <button type="button" class="project-link detail-trigger" data-project-detail="accessdelta">Technical details</button>
                   <a class="project-link muted-link" href="https://github.com/Mirza-Luqman/accessdelta" target="_blank" rel="noreferrer">Repository</a>
                 </div>
@@ -405,7 +392,7 @@
               <div class="feature-copy">
                 <div class="feature-topline">
                   <span class="category-chip chip-violet">SECURITY &amp; PRIVACY CLI</span>
-                  <span class="card-num">03 / NEW</span>
+
                 </div>
                 <h3>ShareVeil</h3>
                 <p>
@@ -425,7 +412,7 @@
                 </dl>
                 <div class="project-actions">
                   <button type="button" class="project-link detail-trigger" data-project-detail="shareveil">Technical details</button>
-                  <a class="project-link muted-link" href="https://github.com/Mirza-Luqman/shareveil" target="_blank" rel="noreferrer">Inspect repository &#8599;</a>
+                  <a class="project-link muted-link" href="https://github.com/Mirza-Luqman/shareveil" target="_blank" rel="noreferrer">Inspect repository</a>
                 </div>
               </div>
             </article>
@@ -454,7 +441,7 @@ status       <strong>VERIFIED · 5/5 CI BENCHMARK</strong></code></pre>
               <div class="feature-copy">
                 <div class="feature-topline">
                   <span class="category-chip chip-green">FORMAL REASONING</span>
-                  <span class="card-num">04</span>
+
                 </div>
                 <h3>ProofOrCounter</h3>
                 <p>
@@ -474,7 +461,7 @@ status       <strong>VERIFIED · 5/5 CI BENCHMARK</strong></code></pre>
                 </dl>
                 <div class="project-actions">
                   <button type="button" class="project-link detail-trigger" data-project-detail="proof-or-counter">Technical details</button>
-                  <a class="project-link muted-link" href="https://github.com/Mirza-Luqman/proof-or-counter" target="_blank" rel="noreferrer">Inspect repository &#8599;</a>
+                  <a class="project-link muted-link" href="https://github.com/Mirza-Luqman/proof-or-counter" target="_blank" rel="noreferrer">Inspect repository</a>
                 </div>
               </div>
             </article>
@@ -494,7 +481,7 @@ status       <strong>VERIFIED · 5/5 CI BENCHMARK</strong></code></pre>
               <div class="feature-copy">
                 <div class="feature-topline">
                   <span class="category-chip chip-blue">ML SYSTEMS &amp; MLOPS</span>
-                  <span class="card-num">05 / LIVE</span>
+
                 </div>
                 <h3>Model Observatory</h3>
                 <p>
@@ -513,7 +500,7 @@ status       <strong>VERIFIED · 5/5 CI BENCHMARK</strong></code></pre>
                   <div><dt>Schema Guard</dt><dd>Strict probability &amp; ID validation</dd></div>
                 </dl>
                 <div class="project-actions">
-                  <a class="project-link primary-action" href="https://mirza-luqman.github.io/model-observatory/" target="_blank" rel="noreferrer">Open live report &#8599;</a>
+                  <a class="project-link primary-action" href="https://mirza-luqman.github.io/model-observatory/" target="_blank" rel="noreferrer">Open live report</a>
                   <button type="button" class="project-link detail-trigger" data-project-detail="model-observatory">Technical details</button>
                   <a class="project-link muted-link" href="https://github.com/Mirza-Luqman/model-observatory" target="_blank" rel="noreferrer">Repository</a>
                 </div>
@@ -537,7 +524,7 @@ status       <strong>VERIFIED · 5/5 CI BENCHMARK</strong></code></pre>
               <div class="feature-copy">
                 <div class="feature-topline">
                   <span class="category-chip chip-cobalt">REAL-TIME COMPUTER VISION</span>
-                  <span class="card-num">06</span>
+
                 </div>
                 <h3>Multimodal Perception</h3>
                 <p>
@@ -557,7 +544,7 @@ status       <strong>VERIFIED · 5/5 CI BENCHMARK</strong></code></pre>
                 </dl>
                 <div class="project-actions">
                   <button type="button" class="project-link detail-trigger" data-project-detail="multimodal-perception">Technical details</button>
-                  <a class="project-link muted-link" href="https://github.com/Mirza-Luqman/multimodal-perception" target="_blank" rel="noreferrer">Inspect repository &#8599;</a>
+                  <a class="project-link muted-link" href="https://github.com/Mirza-Luqman/multimodal-perception" target="_blank" rel="noreferrer">Inspect repository</a>
                 </div>
               </div>
             </article>
@@ -577,7 +564,7 @@ status       <strong>VERIFIED · 5/5 CI BENCHMARK</strong></code></pre>
               <div class="feature-copy">
                 <div class="feature-topline">
                   <span class="category-chip chip-amber">LLM UNCERTAINTY RESEARCH</span>
-                  <span class="card-num">07</span>
+
                 </div>
                 <h3>Uncertainty-Aware QA</h3>
                 <p>
@@ -597,7 +584,7 @@ status       <strong>VERIFIED · 5/5 CI BENCHMARK</strong></code></pre>
                 </dl>
                 <div class="project-actions">
                   <button type="button" class="project-link detail-trigger" data-project-detail="uncertainty-aware-qa">Technical details</button>
-                  <a class="project-link muted-link" href="https://github.com/Mirza-Luqman/uncertainty-aware-qa" target="_blank" rel="noreferrer">Inspect repository &#8599;</a>
+                  <a class="project-link muted-link" href="https://github.com/Mirza-Luqman/uncertainty-aware-qa" target="_blank" rel="noreferrer">Inspect repository</a>
                 </div>
               </div>
             </article>
@@ -617,7 +604,7 @@ status       <strong>VERIFIED · 5/5 CI BENCHMARK</strong></code></pre>
               <div class="feature-copy">
                 <div class="feature-topline">
                   <span class="category-chip chip-teal">EMBEDDED CONTROL &amp; SIM</span>
-                  <span class="card-num">08 / NEW EXHIBIT</span>
+
                 </div>
                 <h3>Robotics Control Lab</h3>
                 <p>
@@ -637,7 +624,7 @@ status       <strong>VERIFIED · 5/5 CI BENCHMARK</strong></code></pre>
                 </dl>
                 <div class="project-actions">
                   <button type="button" class="project-link detail-trigger" data-project-detail="robotics-control-lab">Technical details</button>
-                  <a class="project-link muted-link" href="https://github.com/Mirza-Luqman/robotics-control-lab" target="_blank" rel="noreferrer">Inspect repository &#8599;</a>
+                  <a class="project-link muted-link" href="https://github.com/Mirza-Luqman/robotics-control-lab" target="_blank" rel="noreferrer">Inspect repository</a>
                 </div>
               </div>
             </article>
@@ -665,7 +652,7 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               <div class="feature-copy">
                 <div class="feature-topline">
                   <span class="category-chip chip-cobalt">LLM EVAL INFRASTRUCTURE</span>
-                  <span class="card-num">09 / NEW EXHIBIT</span>
+
                 </div>
                 <h3>Reasoning Eval Lab</h3>
                 <p>
@@ -685,7 +672,7 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
                 </dl>
                 <div class="project-actions">
                   <button type="button" class="project-link detail-trigger" data-project-detail="reasoning-eval-lab">Technical details</button>
-                  <a class="project-link muted-link" href="https://github.com/Mirza-Luqman/reasoning-eval-lab" target="_blank" rel="noreferrer">Inspect repository &#8599;</a>
+                  <a class="project-link muted-link" href="https://github.com/Mirza-Luqman/reasoning-eval-lab" target="_blank" rel="noreferrer">Inspect repository</a>
                 </div>
               </div>
             </article>
@@ -698,13 +685,13 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
         <div class="shell">
           <div class="research-header reveal">
             <div>
-              <p class="section-index light-index">02 / FORMAL VERIFICATION &amp; CURRENT RESEARCH</p>
+              <p class="section-index light-index">FORMAL VERIFICATION &amp; CURRENT RESEARCH</p>
               <h2 id="research-title">Machine-checked proofs &amp; compositional equivalence.</h2>
             </div>
             <div class="research-switcher" role="tablist" aria-label="Select research track">
               <button type="button" role="tab" id="tab-c2rust" aria-selected="true" aria-controls="panel-c2rust" data-research-tab="c2rust">
                 <span class="tab-kicker">OCT – NOV 2026</span>
-                <strong>C-to-Rust Equivalence Verifier v1.2</strong>
+                <strong>C-to-Rust Equivalence Scoped proofs</strong>
               </button>
               <button type="button" role="tab" id="tab-sair" aria-selected="false" aria-controls="panel-sair" data-research-tab="sair">
                 <span class="tab-kicker">2026 · COMPETITION</span>
@@ -714,15 +701,15 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
           </div>
 
           <!-- TRACK 1: C-TO-RUST EQUIVALENCE VERIFIER v1.2 -->
-          <div class="research-panel" id="panel-c2rust" role="tabpanel" aria-labelledby="tab-c2rust">
+          <div class="research-panel" id="panel-c2rust" role="tabpanel" tabindex="0" aria-labelledby="tab-c2rust">
             <div class="research-layout">
               <div class="research-copy">
                 <div class="research-badges">
-                  <span class="r-badge r-badge-green">318 / 318 TESTS PASSING</span>
-                  <span class="r-badge r-badge-blue">0 FALSE PROOFS</span>
+                  <span class="r-badge r-badge-green">v1.2 · RECORDED RESULTS</span>
+                  <span class="r-badge r-badge-blue">BOUNDED VERIFICATION</span>
                   <span class="r-badge r-badge-amber">PRIVATE REPOSITORY</span>
                 </div>
-                <h3>Compositional LLVM-IR &amp; cvc5 equivalence checking for C-to-Rust translation.</h3>
+                <h3>Checking the behavior of C-to-Rust translations.</h3>
                 <p>
                   Transpiler-independent correspondence discovery, call-graph compositional verification,
                   and symbolic memory/pointer checking between original C source trees and translated Rust
@@ -795,13 +782,13 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
                   </div>
                 </div>
 
-                <div class="ablation-card" aria-label="Controlled 5-way quantitative evaluation summary">
+                <div class="ablation-card" aria-label="Recorded v1.2 benchmark evaluation">
                   <div class="ablation-head">
                     <span>CONTROLLED QUANTITATIVE EVALUATION (v1.1 &rarr; v1.2-full)</span>
                     <small>timeout=60s · loop_bound=16</small>
                   </div>
-                  <div class="ablation-table-wrap">
-                    <table class="ablation-table">
+                  <div class="ablation-table-wrap" tabindex="0" role="region" aria-label="Scrollable recorded benchmark results">
+                    <table class="ablation-table"><caption class="sr-only">Archived v1.2 evaluation, with explicit benchmark scope</caption>
                       <thead>
                         <tr>
                           <th>Benchmark Set</th>
@@ -842,7 +829,7 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
           </div>
 
           <!-- TRACK 2: SAIR STAGE 2 MAGMA SOLVER -->
-          <div class="research-panel" id="panel-sair" role="tabpanel" aria-labelledby="tab-sair" hidden>
+          <div class="research-panel" id="panel-sair" tabindex="0" role="tabpanel" aria-labelledby="tab-sair" hidden>
             <div class="research-layout">
               <div class="research-copy">
                 <div class="research-badges">
@@ -917,7 +904,7 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
       <section class="research-communication" id="communication" aria-labelledby="pipeline-title">
         <div class="shell research-communication-layout">
           <div class="research-communication-heading reveal">
-            <p class="section-index">03 / RESEARCH COMMUNICATION</p>
+            <p class="section-index">RESEARCH COMMUNICATION</p>
             <h2 id="pipeline-title">PipGuard: underground pipeline intelligence.</h2>
             <p class="role-boundary">
               <strong>Confirmed role:</strong> Technical Presenter. The source presentation identifies
@@ -972,7 +959,7 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
         <div class="shell">
           <header class="section-head compact-head reveal">
             <div>
-              <p class="section-index">04 / COMPLETE PROJECT LIBRARY</p>
+              <p class="section-index">COMPLETE PROJECT LIBRARY</p>
               <h2 id="library-title">All 12 systems, indexed by discipline.</h2>
             </div>
             <p>
@@ -994,17 +981,18 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               <label for="library-search" class="sr-only">Search projects</label>
               <input
                 type="search"
-                id="library-search"
+                id="library-search" aria-controls="project-list"
                 placeholder="Search name, stack, or keyword (e.g. cvc5, Playwright, Lean)..."
                 autocomplete="off"
               >
+              <button type="button" class="clear-search" id="clear-search" hidden>Reset filters</button>
               <span id="project-count" aria-live="polite">12 projects</span>
             </div>
           </div>
 
           <div class="project-list reveal" id="project-list">
             <div class="library-row" data-category="vision ml-systems" data-search="chronofret guitar yin pitch mediapipe react typescript indexeddb multimodal time-series live">
-              <span class="row-id">01</span>
+
               <div class="row-title">
                 <strong>ChronoFret</strong>
                 <small>Local-first longitudinal guitar coach · 17 tests</small>
@@ -1013,13 +1001,13 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               <span class="status-pill status-live">Live</span>
               <div class="row-actions">
                 <button type="button" class="row-btn" data-project-detail="chronofret">Details</button>
-                <a class="row-ext" href="https://mirza-luqman.github.io/chronofret/" target="_blank" rel="noreferrer" aria-label="Open ChronoFret live app">Live &#8599;</a>
+                <a class="row-ext" href="https://mirza-luqman.github.io/chronofret/" target="_blank" rel="noreferrer" aria-label="Open ChronoFret live app">Live</a>
                 <a class="row-ext" href="https://github.com/Mirza-Luqman/chronofret" target="_blank" rel="noreferrer" aria-label="Open ChronoFret repository">Repo</a>
               </div>
             </div>
 
             <div class="library-row" data-category="devtools" data-search="accessdelta accessibility a11y playwright axe-core wcag github actions ci javascript node live">
-              <span class="row-id">02</span>
+
               <div class="row-title">
                 <strong>AccessDelta</strong>
                 <small>Element-level accessibility regression diffing &amp; GitHub Action · 29 tests</small>
@@ -1028,13 +1016,13 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               <span class="status-pill status-live">Live</span>
               <div class="row-actions">
                 <button type="button" class="row-btn" data-project-detail="accessdelta">Details</button>
-                <a class="row-ext" href="https://mirza-luqman.github.io/accessdelta/" target="_blank" rel="noreferrer" aria-label="Open AccessDelta live report">Live &#8599;</a>
+                <a class="row-ext" href="https://mirza-luqman.github.io/accessdelta/" target="_blank" rel="noreferrer" aria-label="Open AccessDelta live report">Live</a>
                 <a class="row-ext" href="https://github.com/Mirza-Luqman/accessdelta" target="_blank" rel="noreferrer" aria-label="Open AccessDelta repository">Repo</a>
               </div>
             </div>
 
             <div class="library-row" data-category="devtools" data-search="shareveil secret redaction security privacy cli python logs ai prompts zero dependencies">
-              <span class="row-id">03</span>
+
               <div class="row-title">
                 <strong>ShareVeil</strong>
                 <small>Offline zero-dependency credential redaction CLI for logs &amp; prompts · 22 tests</small>
@@ -1043,15 +1031,15 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               <span class="status-pill status-public">Public</span>
               <div class="row-actions">
                 <button type="button" class="row-btn" data-project-detail="shareveil">Details</button>
-                <a class="row-ext" href="https://github.com/Mirza-Luqman/shareveil" target="_blank" rel="noreferrer" aria-label="Open ShareVeil repository">Repo &#8599;</a>
+                <a class="row-ext" href="https://github.com/Mirza-Luqman/shareveil" target="_blank" rel="noreferrer" aria-label="Open ShareVeil repository">Repo</a>
               </div>
             </div>
 
-            <div class="library-row private-row" data-category="formal" data-search="c2rust equivalence verifier llvm ir cvc5 smt rust c compositional symbolic heap aliasing pointer tarjan scc private">
-              <span class="row-id">04</span>
+            <div class="library-row " data-category="formal" data-search="c2rust equivalence verifier llvm ir cvc5 smt rust c compositional symbolic heap aliasing pointer tarjan scc private">
+
               <div class="row-title">
                 <strong>C-to-Rust Equivalence Verifier (v1.2)</strong>
-                <small>Compositional LLVM-IR &amp; cvc5 pointer/heap verifier · 318 tests · 0 false proofs</small>
+                <small>Compositional LLVM-IR &amp; cvc5 pointer/heap verification · private research</small>
               </div>
               <span class="row-stack">Python · LLVM IR · cvc5 · Clang · Rust</span>
               <span class="status-pill status-private">Private</span>
@@ -1062,7 +1050,7 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
             </div>
 
             <div class="library-row" data-category="formal" data-search="prooforcounter proof or counter lean 4 z3 smt algebraic conjectures theorem proving countermodel python">
-              <span class="row-id">05</span>
+
               <div class="row-title">
                 <strong>ProofOrCounter</strong>
                 <small>Verified Lean 4 vs. exhaustive/Z3 prove-or-disprove harness · 12 tests + 5/5 CI</small>
@@ -1071,12 +1059,12 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               <span class="status-pill status-public">Public</span>
               <div class="row-actions">
                 <button type="button" class="row-btn" data-project-detail="proof-or-counter">Details</button>
-                <a class="row-ext" href="https://github.com/Mirza-Luqman/proof-or-counter" target="_blank" rel="noreferrer" aria-label="Open ProofOrCounter repository">Repo &#8599;</a>
+                <a class="row-ext" href="https://github.com/Mirza-Luqman/proof-or-counter" target="_blank" rel="noreferrer" aria-label="Open ProofOrCounter repository">Repo</a>
               </div>
             </div>
 
             <div class="library-row" data-category="ml-systems" data-search="model observatory classification calibration ece brier slice drift psi jsd mlops python html report live">
-              <span class="row-id">06</span>
+
               <div class="row-title">
                 <strong>Model Observatory</strong>
                 <small>Dependency-light calibration, selective risk, slices &amp; drift diagnostics · 29 tests</small>
@@ -1085,13 +1073,13 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               <span class="status-pill status-live">Live</span>
               <div class="row-actions">
                 <button type="button" class="row-btn" data-project-detail="model-observatory">Details</button>
-                <a class="row-ext" href="https://mirza-luqman.github.io/model-observatory/" target="_blank" rel="noreferrer" aria-label="Open Model Observatory live report">Live &#8599;</a>
+                <a class="row-ext" href="https://mirza-luqman.github.io/model-observatory/" target="_blank" rel="noreferrer" aria-label="Open Model Observatory live report">Live</a>
                 <a class="row-ext" href="https://github.com/Mirza-Luqman/model-observatory" target="_blank" rel="noreferrer" aria-label="Open Model Observatory repository">Repo</a>
               </div>
             </div>
 
             <div class="library-row" data-category="vision" data-search="multimodal perception computer vision opencv mediapipe hand face pose landmarks gesture python">
-              <span class="row-id">07</span>
+
               <div class="row-title">
                 <strong>Multimodal Perception</strong>
                 <small>Real-time 21/468/33 landmark fusion &amp; camera-independent geometry core · 14 tests</small>
@@ -1100,12 +1088,12 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               <span class="status-pill status-public">Public</span>
               <div class="row-actions">
                 <button type="button" class="row-btn" data-project-detail="multimodal-perception">Details</button>
-                <a class="row-ext" href="https://github.com/Mirza-Luqman/multimodal-perception" target="_blank" rel="noreferrer" aria-label="Open Multimodal Perception repository">Repo &#8599;</a>
+                <a class="row-ext" href="https://github.com/Mirza-Luqman/multimodal-perception" target="_blank" rel="noreferrer" aria-label="Open Multimodal Perception repository">Repo</a>
               </div>
             </div>
 
             <div class="library-row" data-category="ml-systems formal" data-search="uncertainty aware qa llm calibration semantic entropy squad truthfulqa bootstrap platt python">
-              <span class="row-id">08</span>
+
               <div class="row-title">
                 <strong>Uncertainty-Aware QA</strong>
                 <small>Black-box LLM confidence signals, paired bootstrap CIs &amp; confirmatory pooling · 36 tests</small>
@@ -1114,12 +1102,12 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               <span class="status-pill status-public">Public</span>
               <div class="row-actions">
                 <button type="button" class="row-btn" data-project-detail="uncertainty-aware-qa">Details</button>
-                <a class="row-ext" href="https://github.com/Mirza-Luqman/uncertainty-aware-qa" target="_blank" rel="noreferrer" aria-label="Open Uncertainty-Aware QA repository">Repo &#8599;</a>
+                <a class="row-ext" href="https://github.com/Mirza-Luqman/uncertainty-aware-qa" target="_blank" rel="noreferrer" aria-label="Open Uncertainty-Aware QA repository">Repo</a>
               </div>
             </div>
 
             <div class="library-row" data-category="formal ml-systems" data-search="reasoning eval lab math llm vllm ollama asyncio jsonl resumable boxed extraction evaluation python">
-              <span class="row-id">09</span>
+
               <div class="row-title">
                 <strong>Reasoning Eval Lab</strong>
                 <small>Concurrent resumable math-reasoning inference &amp; exact/numeric scoring · 9 tests</small>
@@ -1128,12 +1116,12 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               <span class="status-pill status-public">Public</span>
               <div class="row-actions">
                 <button type="button" class="row-btn" data-project-detail="reasoning-eval-lab">Details</button>
-                <a class="row-ext" href="https://github.com/Mirza-Luqman/reasoning-eval-lab" target="_blank" rel="noreferrer" aria-label="Open Reasoning Eval Lab repository">Repo &#8599;</a>
+                <a class="row-ext" href="https://github.com/Mirza-Luqman/reasoning-eval-lab" target="_blank" rel="noreferrer" aria-label="Open Reasoning Eval Lab repository">Repo</a>
               </div>
             </div>
 
             <div class="library-row" data-category="vision ml-systems" data-search="robotics control lab pid anti-windup obstacle avoidance self-balancing simulation embedded python">
-              <span class="row-id">10</span>
+
               <div class="row-title">
                 <strong>Robotics Control Lab</strong>
                 <small>Hysteresis obstacle avoidance &amp; anti-windup PID self-balancing sim · 10 tests</small>
@@ -1142,12 +1130,12 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               <span class="status-pill status-public">Public</span>
               <div class="row-actions">
                 <button type="button" class="row-btn" data-project-detail="robotics-control-lab">Details</button>
-                <a class="row-ext" href="https://github.com/Mirza-Luqman/robotics-control-lab" target="_blank" rel="noreferrer" aria-label="Open Robotics Control Lab repository">Repo &#8599;</a>
+                <a class="row-ext" href="https://github.com/Mirza-Luqman/robotics-control-lab" target="_blank" rel="noreferrer" aria-label="Open Robotics Control Lab repository">Repo</a>
               </div>
             </div>
 
             <div class="library-row" data-category="generative devtools" data-search="prompt storyboard studio generative video aigc compiler validation continuity drone python">
-              <span class="row-id">11</span>
+
               <div class="row-title">
                 <strong>Prompt Storyboard Studio</strong>
                 <small>Schema-validated storyboard-to-prompt compiler for generative video · 6 tests</small>
@@ -1156,12 +1144,12 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               <span class="status-pill status-public">Public</span>
               <div class="row-actions">
                 <button type="button" class="row-btn" data-project-detail="prompt-storyboard-studio">Details</button>
-                <a class="row-ext" href="https://github.com/Mirza-Luqman/prompt-storyboard-studio" target="_blank" rel="noreferrer" aria-label="Open Prompt Storyboard Studio repository">Repo &#8599;</a>
+                <a class="row-ext" href="https://github.com/Mirza-Luqman/prompt-storyboard-studio" target="_blank" rel="noreferrer" aria-label="Open Prompt Storyboard Studio repository">Repo</a>
               </div>
             </div>
 
             <div class="library-row private-row" data-category="formal" data-search="sair stage 2 solver magma equations lean 4 theorem proving finite models competition private">
-              <span class="row-id">12</span>
+
               <div class="row-title">
                 <strong>SAIR Stage 2 Magma Solver</strong>
                 <small>Hybrid Lean 4 proof &amp; finite countermodel engine for equational implications</small>
@@ -1174,7 +1162,7 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               </div>
             </div>
           </div>
-          <p class="empty-library" id="empty-library" hidden>No matching projects found. Clear the search query or switch back to <strong>All</strong>.</p>
+          <p class="empty-library" id="empty-library" hidden>No projects match this search. <button type="button" class="reset-library">Show all projects</button></p>
         </div>
       </section>
 
@@ -1183,7 +1171,7 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
         <div class="shell">
           <header class="section-head compact-head reveal">
             <div>
-              <p class="section-index">05 / ENGINEERING PRACTICE</p>
+              <p class="section-index">ENGINEERING PRACTICE</p>
               <h2 id="practice-title">How I build trustworthy systems.</h2>
             </div>
             <p>
@@ -1194,55 +1182,27 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
 
           <div class="practice-grid reveal">
             <article>
-              <span class="practice-num">01</span>
+
               <h3>Measure behavior first</h3>
               <p>Define metrics, baselines, worst-case slices, and explicit failure conditions before celebrating an aggregate score.</p>
             </article>
             <article>
-              <span class="practice-num">02</span>
+
               <h3>Separate evidence tiers</h3>
               <p>Clearly label deterministic simulations, exploratory pilots, team-reported figures, and machine-checked proofs so they are never conflated.</p>
             </article>
             <article>
-              <span class="practice-num">03</span>
+
               <h3>Fail closed &amp; verify</h3>
               <p>Rely on Lean 4 kernels, cvc5/Z3 SMT checks, strict schema contracts, and honest error exit codes—never unsupported guesses.</p>
             </article>
             <article>
-              <span class="practice-num">04</span>
+
               <h3>Ship reproducible artifacts</h3>
               <p>Prefer zero-bloat CLIs, resumable JSONL logs, fixed seeds, standalone HTML reports, and multi-version CI over fragile notebooks.</p>
             </article>
           </div>
 
-          <div class="verification-strip reveal" aria-label="Verification coverage breakdown across projects">
-            <div class="v-strip-head">
-              <span>VERIFICATION SPECTRUM ACROSS REPOSITORIES</span>
-              <strong>502 automated tests · 3 formal solvers (Lean 4, cvc5, Z3) · 3 live public demos</strong>
-            </div>
-            <div class="v-bars">
-              <div class="v-bar-row">
-                <span>Formal &amp; Symbolic (C2Rust v1.2, ProofOrCounter)</span>
-                <div class="v-track"><div class="v-fill fill-green" style="--w: 100%"></div></div>
-                <b>330 tests + 5 Lean/Z3 benches</b>
-              </div>
-              <div class="v-bar-row">
-                <span>ML &amp; LLM Evaluation (Uncertainty QA, Model Observatory, Reasoning Eval)</span>
-                <div class="v-track"><div class="v-fill fill-blue" style="--w: 62%"></div></div>
-                <b>74 tests + live HTML report</b>
-              </div>
-              <div class="v-bar-row">
-                <span>DevTools &amp; Security (AccessDelta, ShareVeil, Storyboard Studio)</span>
-                <div class="v-track"><div class="v-fill fill-violet" style="--w: 50%"></div></div>
-                <b>57 tests + live a11y demo</b>
-              </div>
-              <div class="v-bar-row">
-                <span>Multimodal, Vision &amp; Control (ChronoFret, Perception, Robotics Lab)</span>
-                <div class="v-track"><div class="v-fill fill-teal" style="--w: 38%"></div></div>
-                <b>41 tests + live SPA</b>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -1250,17 +1210,17 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
       <section class="experience" id="experience" aria-labelledby="experience-title">
         <div class="shell experience-layout">
           <div class="experience-heading reveal">
-            <p class="section-index light-index">06 / EXPERIENCE &amp; MILESTONES</p>
+            <p class="section-index light-index">EXPERIENCE &amp; MILESTONES</p>
             <h2 id="experience-title">Research, tooling, deployment, and operations.</h2>
             <p>BSc Artificial Intelligence at Harbin Engineering University (Sep 2023 – Jul 2027 Expected).</p>
-            <a class="exp-resume-btn" href="assets/luqman-arshad-resume.pdf" target="_blank" rel="noreferrer">View Resume PDF &#8599;</a>
+            <a class="exp-resume-btn" href="assets/luqman-arshad-resume.pdf" target="_blank" rel="noreferrer">View Resume PDF</a>
           </div>
           <div class="timeline">
             <article class="timeline-row reveal">
               <div><span>OCT – NOV 2026</span><strong>Formal Verification Researcher</strong></div>
               <div>
-                <h3>C-to-Rust Equivalence Verifier (v1.0 &rarr; v1.2)</h3>
-                <p>Built an automated C-to-Rust correspondence discovery and compositional LLVM-IR/cvc5 verifier with Tarjan SCC summary reuse (up to 231&times; speedup), aliased/nullable pointer semantics, and bounded symbolic heap verification. Reached 318/318 passing tests and 0 false proofs across three frozen benchmark sets.</p>
+                <h3>C-to-Rust Equivalence Verifier (v1.2)</h3>
+                <p>Developed automated C-to-Rust correspondence discovery and compositional LLVM-IR/cvc5 verification, including aliased and nullable pointers and bounded symbolic heap checks. The published v1.2 research snapshot records 318 regression tests and an evaluation across three frozen benchmark sets; source code remains private.</p>
               </div>
             </article>
             <article class="timeline-row reveal">
@@ -1314,7 +1274,7 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
         <div class="shell">
           <header class="section-head compact-head reveal">
             <div>
-              <p class="section-index">07 / TECHNICAL FOUNDATION</p>
+              <p class="section-index">TECHNICAL FOUNDATION</p>
               <h2 id="skills-title">Tools mapped directly to shipped work.</h2>
             </div>
             <p>Six capability clusters backed by public repositories, formal verification suites, and coursework.</p>
@@ -1322,7 +1282,7 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
 
           <div class="skills-grid reveal">
             <article class="skill-card">
-              <span class="skill-kicker">01 · FORMAL METHODS</span>
+              <span class="skill-kicker">FORMAL METHODS</span>
               <h3>Verification &amp; Reasoning</h3>
               <div class="skill-tags">
                 <span>Lean 4</span><span>cvc5</span><span>Z3 SMT</span><span>LLVM IR</span>
@@ -1330,7 +1290,7 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               </div>
             </article>
             <article class="skill-card">
-              <span class="skill-kicker">02 · ML &amp; EVALUATION</span>
+              <span class="skill-kicker">ML &amp; EVALUATION</span>
               <h3>Machine Learning &amp; MLOps</h3>
               <div class="skill-tags">
                 <span>PyTorch</span><span>TensorFlow</span><span>Calibration / ECE</span><span>Drift (PSI / JSD)</span>
@@ -1338,7 +1298,7 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               </div>
             </article>
             <article class="skill-card">
-              <span class="skill-kicker">03 · PERCEPTION</span>
+              <span class="skill-kicker">PERCEPTION</span>
               <h3>Computer Vision &amp; Sensing</h3>
               <div class="skill-tags">
                 <span>OpenCV</span><span>MediaPipe Holistic</span><span>Web Audio API</span><span>YIN Pitch</span>
@@ -1346,7 +1306,7 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               </div>
             </article>
             <article class="skill-card">
-              <span class="skill-kicker">04 · LLM INFRA</span>
+              <span class="skill-kicker">LLM INFRA</span>
               <h3>Reasoning &amp; Evaluation Systems</h3>
               <div class="skill-tags">
                 <span>vLLM</span><span>OpenAI-Compat APIs</span><span>Asyncio Pipelines</span><span>Semantic Entropy</span>
@@ -1354,7 +1314,7 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               </div>
             </article>
             <article class="skill-card">
-              <span class="skill-kicker">05 · DEVTOOLS &amp; SECURITY</span>
+              <span class="skill-kicker">DEVTOOLS &amp; SECURITY</span>
               <h3>Testing &amp; Privacy Tooling</h3>
               <div class="skill-tags">
                 <span>Playwright</span><span>axe-core</span><span>GitHub Actions</span><span>Offline Redaction</span>
@@ -1362,7 +1322,7 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
               </div>
             </article>
             <article class="skill-card">
-              <span class="skill-kicker">06 · CORE SYSTEMS</span>
+              <span class="skill-kicker">CORE SYSTEMS</span>
               <h3>Languages &amp; Robotics</h3>
               <div class="skill-tags">
                 <span>Python</span><span>TypeScript</span><span>JavaScript</span><span>C++</span>
@@ -1400,7 +1360,7 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="shell contact-layout reveal">
           <div class="contact-lead">
-            <p class="section-index light-index">08 / CONTACT</p>
+            <p class="section-index light-index">CONTACT</p>
             <h2 id="contact-title">Let’s build systems that can be trusted.</h2>
             <p>
               Available for paid AI/ML, formal verification, computer vision, generative AI,
@@ -1411,16 +1371,16 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
                 Copy email address
               </button>
               <a class="contact-pdf-btn" href="assets/luqman-arshad-resume.pdf" target="_blank" rel="noreferrer">
-                Download Resume PDF &#8599;
+                Download Resume PDF
               </a>
             </div>
           </div>
           <div class="contact-directory">
             <a href="mailto:arshadluqman474@gmail.com"><span>Email</span><strong>arshadluqman474@gmail.com</strong></a>
             <a href="tel:+8619845475712"><span>Phone</span><strong>+86 198 4547 5712</strong></a>
-            <a href="https://github.com/Mirza-Luqman" target="_blank" rel="noreferrer"><span>GitHub</span><strong>github.com/Mirza-Luqman &#8599;</strong></a>
-            <a href="https://www.linkedin.com/in/luqman-arshad-72a9812a8" target="_blank" rel="noreferrer"><span>LinkedIn</span><strong>luqman-arshad-72a9812a8 &#8599;</strong></a>
-            <a href="assets/luqman-arshad-resume.pdf" target="_blank" rel="noreferrer"><span>Resume</span><strong>luqman-arshad-resume.pdf &#8599;</strong></a>
+            <a href="https://github.com/Mirza-Luqman" target="_blank" rel="noreferrer"><span>GitHub</span><strong>github.com/Mirza-Luqman</strong></a>
+            <a href="https://www.linkedin.com/in/luqman-arshad-72a9812a8" target="_blank" rel="noreferrer"><span>LinkedIn</span><strong>luqman-arshad-72a9812a8</strong></a>
+            <a href="assets/luqman-arshad-resume.pdf" target="_blank" rel="noreferrer"><span>Resume</span><strong>luqman-arshad-resume.pdf</strong></a>
           </div>
         </div>
       </section>
@@ -1493,8 +1453,10 @@ status        <strong>RESUMABLE · DECOUPLED SCORING</strong></code></pre>
           </div>
         </div>
 
-        <footer class="dossier-footer" id="dossier-actions"></footer>
+        <footer class="dossier-footer"><div id="dossier-actions"></div><button type="button" class="copy-cmd-btn" id="share-project">Copy project link</button></footer>
       </div>
     </div>
+    <p class="sr-only" id="action-status" role="status" aria-live="polite"></p>
+    <a class="back-to-top" href="#top" aria-label="Back to top">Top</a>
   </body>
 </html>
